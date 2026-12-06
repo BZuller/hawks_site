@@ -3,7 +3,8 @@ import { useContact } from "./ContactDialog";
 import { BrandLogo } from "./BrandLogo";
 
 const links = [
-  ["Serviços", "/#servicos"],
+  ["Hubs", "/#hubs"],
+  ["Clientes", "/#clientes"],
   ["Produtos", "/produtos/"],
   ["Blog", "/blog/"],
 ] as const;
@@ -53,8 +54,8 @@ export function Header() {
         <nav className="nav-links" aria-label="Navegação principal">
           {links.map(([label, href]) => <a key={href} href={href} onClick={close}>{label}</a>)}
         </nav>
-        <button type="button" className="nav-cta" aria-haspopup="dialog" onClick={() => openContact()}>
-          <span>Vamos conversar</span><span className="arrow-capsule" aria-hidden="true">↗</span>
+        <button type="button" className="nav-cta" aria-haspopup="dialog" onClick={() => openContact("Hub sob medida")}>
+          <span>Agende uma conversa</span><span className="arrow-capsule" aria-hidden="true">↗</span>
         </button>
         <button ref={triggerRef} type="button" className="menu-trigger" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen((current) => !current)}>
           <span className="menu-trigger__label">{open ? "Fechar" : "Menu"}</span>
@@ -67,7 +68,7 @@ export function Header() {
           <div className="mobile-menu__heading"><span id="mobile-menu-title">Explore a Hawks</span><button type="button" onClick={close} aria-label="Fechar menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button></div>
           <nav aria-label="Navegação mobile">{links.map(([label, href]) => <a key={href} href={href} onClick={close}>{label}<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg></a>)}</nav>
           <div className="mobile-menu__services"><a href="/servicos/software-sob-medida/" onClick={close}>Software sob medida</a><a href="/servicos/automacao-de-processos/" onClick={close}>Automação de processos</a></div>
-          <button type="button" className="mobile-menu__cta" aria-haspopup="dialog" onClick={() => { close(); requestAnimationFrame(() => openContact()); }}>Conversar com a Hawks <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg></button>
+          <button type="button" className="mobile-menu__cta" aria-haspopup="dialog" onClick={() => { close(); requestAnimationFrame(() => openContact("Hub sob medida")); }}>Agende uma conversa <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg></button>
         </div>
       </>}
     </header>
