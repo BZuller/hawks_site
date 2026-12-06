@@ -3,6 +3,7 @@ import { businessIdentity } from './businessIdentity';
 import { services, servicePath } from './services';
 
 export const origin = 'https://hawksbi.com.br';
+export const homeDescription = 'A Hawks BI cria Hubs: sistemas sob medida com CRM, atendimento, metas e automações, com a marca da sua empresa. Base em Gravataí, RS, e atendimento presencial.';
 export const normalizePath = (path: string) => path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`;
 export const pagePaths = ['/', ...services.map((service) => servicePath(service.slug)), '/produtos/', ...products.map((product) => productPath(product.id)), '/blog/', ...articles.map((article) => articlePath(article.slug))];
 const organizationId = `${origin}/#organization`;
@@ -12,9 +13,10 @@ const organization = {
   '@type': ['Organization', 'LocalBusiness'], '@id': organizationId, name: 'Hawks BI', url: `${origin}/`,
   legalName: businessIdentity.legalName, taxID: businessIdentity.taxId,
   logo: `${origin}/assets/brand/orange-hawks-bi-transparent.png`,
-  image: `${origin}/assets/brand/orange-hawks-bi-transparent.png`,
+  image: `${origin}/assets/brand/hawks-hubs-social.jpg`,
   email: 'comercial@hawksbi.com.br', telephone: '+5551995614866',
-  description: 'Software sob medida e automação de processos. Base em Gravataí, RS, com atendimento presencial.',
+  description: 'A Hawks BI cria Hubs: sistemas sob medida com CRM, atendimento, metas e automações, com a marca de cada empresa. Também desenvolve os produtos Visto, Agendo, Conexo e Ato Local. Base em Gravataí, RS, com atendimento presencial.',
+  knowsAbout: ['Software sob medida', 'Sistemas sob medida', 'CRM', 'Automação de processos', 'Integração de sistemas', 'Painéis de gestão'],
   address: {
     '@type': 'PostalAddress', streetAddress: 'Rua Bernardo Joaquim Ferreira, 1780, Parque dos Anjos',
     addressLocality: 'Gravataí', addressRegion: 'RS', postalCode: '94190-000', addressCountry: 'BR',
@@ -55,15 +57,15 @@ export function getPageMeta(path: string) {
   const article = articles.find((item) => articlePath(item.slug) === route);
   const service = services.find((item) => servicePath(item.slug) === route);
   const exists = pagePaths.includes(route);
-  const title = route === '/' ? 'Hawks BI | Software e automação em Gravataí' : service ? service.title : product ? `${product.name} | ${product.category} — Hawks BI` : article ? article.metaTitle ?? `${article.title} | Hawks BI` : route === '/produtos/' ? 'Produtos Hawks BI | Software e informação local' : route === '/blog/' ? 'Blog Hawks BI | Novidades do Visto e do Agendo' : 'Página não encontrada | Hawks BI';
-  const description = route === '/' ? 'Software sob medida, automação de processos e integrações entre sistemas. A Hawks BI tem base em Gravataí, RS, com atendimento presencial para sua empresa.' : service ? service.description : product ? product.description : article ? article.metaDescription ?? article.summary : route === '/produtos/' ? 'Conheça o Visto, o Agendo, o Conexo e o Ato Local by Hawks BI. Encontre os sites dos produtos e veja como cada um funciona.' : route === '/blog/' ? 'Acompanhe a evolução dos produtos Hawks BI: novidades do Visto e do Agendo, melhorias na operação, agendamento e atendimento, com o status de cada atualização.' : 'Encontre os produtos, serviços e novidades da Hawks BI a partir da página inicial.';
+  const title = route === '/' ? 'Hawks BI | Sistemas sob medida e automação em Gravataí' : service ? service.title : product ? `${product.name} | ${product.category} — Hawks BI` : article ? article.metaTitle ?? `${article.title} | Hawks BI` : route === '/produtos/' ? 'Produtos Hawks BI | Software e informação local' : route === '/blog/' ? 'Blog Hawks BI | Novidades do Visto e do Agendo' : 'Página não encontrada | Hawks BI';
+  const description = route === '/' ? homeDescription : service ? service.description : product ? product.description : article ? article.metaDescription ?? article.summary : route === '/produtos/' ? 'Conheça o Visto, o Agendo, o Conexo e o Ato Local by Hawks BI. Encontre os sites dos produtos e veja como cada um funciona.' : route === '/blog/' ? 'Acompanhe a evolução dos produtos Hawks BI: novidades do Visto e do Agendo, melhorias na operação, agendamento e atendimento, com o status de cada atualização.' : 'Encontre os produtos, serviços e novidades da Hawks BI a partir da página inicial.';
   const url = `${origin}${route}`;
   const page: Record<string, unknown> = { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: 'pt-BR', isPartOf: { '@id': websiteId }, about: { '@id': organizationId } };
   const graph: Record<string, unknown>[] = [organization, website, page];
   if (route === '/') {
     const entities = [...services.map(serviceEntity),
-      { '@type': 'Service', '@id': `${origin}/#dados`, name: 'Inteligência de dados e Business Intelligence', description: 'Data warehouse, modelagem semântica e análise de dados para apoiar decisões na operação.', provider: { '@id': organizationId }, url: `${origin}/#servicos` },
-      { '@type': 'Service', '@id': `${origin}/#inteligencia`, name: 'Modelos preditivos e inteligência artificial', description: 'Modelos preditivos treinados no contexto da operação: forecasting, recomendação e detecção de anomalias.', provider: { '@id': organizationId }, url: `${origin}/#servicos` },
+      { '@type': 'Service', '@id': `${origin}/#hubs`, name: 'Hubs sob medida', serviceType: 'Desenvolvimento de sistema sob medida', description: 'Sistema próprio para a empresa, criado depois de uma imersão presencial: CRM, atendimento, discadora, contratos, metas e automações com a marca do cliente, com acompanhamento contínuo.', provider: { '@id': organizationId }, areaServed: area, url: `${origin}/#hubs` },
+      { '@type': 'Service', '@id': `${origin}/#dados`, name: 'Painéis de gestão e dados da operação', description: 'Metas, comissões e registros da operação reunidos em painéis para a gestão e para a equipe.', provider: { '@id': organizationId }, url: `${origin}/#dados` },
     ];
     graph.push(...entities);
     page.mainEntity = entities.map((entity) => ({ '@id': entity['@id'] }));

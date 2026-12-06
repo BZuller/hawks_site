@@ -6,7 +6,7 @@ export interface ContactEnv {
 }
 type Context = { request: Request; env: ContactEnv };
 const recipient = "comercial@hawksbi.com.br";
-const topics = new Set(["", "Software sob medida", "Automação", "Visto", "Agendo", "Outro assunto"]);
+const topics = new Set(["", "Hub sob medida", "Software sob medida", "Automação", "Visto", "Agendo", "Outro assunto"]);
 const limit = 20000;
 const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
 const fail = (status: number, code: string) => json({ ok: false, code }, status);

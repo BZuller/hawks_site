@@ -5,6 +5,7 @@ import { Footer } from "./components/Footer";
 import type { ReactNode } from "react";
 import { normalizePath, updateDocumentMeta } from "./lib/seo";
 import "./styles.css";
+import "./home.css";
 
 export default function App({ path = "/", children }: { path?: string; children: ReactNode }) {
   const route = normalizePath(path);
